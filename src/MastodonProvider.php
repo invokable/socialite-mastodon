@@ -15,7 +15,7 @@ class MastodonProvider extends AbstractProvider implements ProviderInterface
      *
      * @var array
      */
-    protected $scopes = ['read', 'write'];
+    protected $scopes = ['read:accounts'];
 
     /**
      * The separating character for the requested scopes.

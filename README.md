@@ -14,13 +14,15 @@ composer require revolution/socialite-mastodon
 
 ### config/services.php
 
+The default scope is `read:accounts`. If you are using it in conjunction with [notifications](https://github.com/invokable/laravel-notification-mastodon), add `write:statuses` as well.
+
 ```php
     'mastodon' => [
         'domain'        => env('MASTODON_DOMAIN'),
         'client_id'     => env('MASTODON_ID'),
         'client_secret' => env('MASTODON_SECRET'),
         'redirect'      => env('MASTODON_REDIRECT'),
-        'scope'         => ['read', 'write'],
+        'scope'         => ['read:accounts', 'write:statuses'],
     ],
 ```
 
@@ -74,7 +76,7 @@ class MastodonController extends Controller
 Set scopes
 ```php
 return Socialite::driver('mastodon')
-           ->setScopes(config('services.mastodon.scope', ['read']))
+           ->setScopes(config('services.mastodon.scope', ['read:accounts']))
            ->redirect();
 ```
 
@@ -102,7 +104,7 @@ use App\Models\Server;
 
         if (empty($server)) {
             //create new app
-            $info = Mastodon::domain($domain)->createApp(client_name: 'my-app', redirect_uris: 'https://example.com/callback', scopes: 'read write');
+            $info = Mastodon::domain($domain)->createApp(client_name: 'my-app', redirect_uris: 'https://example.com/callback', scopes: 'read:accounts');
 
             //save app info
             $server = Server::create([

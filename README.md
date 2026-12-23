@@ -28,10 +28,10 @@ The default scope is `read:accounts`. If you are using it in conjunction with [n
 
 ### .env
 ```
-MASTODON_DOMAIN=https://localhost
+MASTODON_DOMAIN=https://mastodon.social
 MASTODON_ID=
 MASTODON_SECRET=
-MASTODON_REDIRECT=https://localhost/callback
+MASTODON_REDIRECT=/callback
 ```
 
 ## Create App and get the client_id & client_secret
